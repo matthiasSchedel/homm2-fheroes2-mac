@@ -45,6 +45,26 @@ Or run:
 No commercial game files are included in this repository. The demo-data path is
 fully free and was the path proven in r7.
 
+## HD / Modern Resolution Path
+
+The fheroes2 recipe is already the modern-resolution path. Keep the v1 setup,
+then tune the native fheroes2 config:
+
+| Setting | Path | Note |
+|---|---|---|
+| Fullscreen / desktop scaling | `~/Library/Preferences/fheroes2/fheroes2.cfg` | `videomode = 0x0:0x0` lets fheroes2 use automatic desktop sizing; `fullscreen = on` enables fullscreen. |
+| Scaling quality | same config | `screen scaling type = linear` smooths scaled output; use `nearest` for sharp pixels. |
+| Native build status | Homebrew formula or upstream release | Homebrew runs natively on Apple Silicon; upstream release `1.1.16` publishes a macOS x86-64 zip, so Homebrew/source is the cleaner arm64 route. |
+| HD assets | Community packs | Optional fan-made asset packs exist, but this repo does not install them automatically because pack licenses and target directories vary. |
+
+Apply the local 4K/Retina-friendly config:
+
+```sh
+./scripts/hd-setup.sh
+```
+
+This preserves the data install and only edits the fheroes2 preferences file.
+
 ## Known caveats
 
 | Caveat | Current state |
@@ -62,6 +82,7 @@ fully free and was the path proven in r7.
 |-- screenshots/
 |   `-- main-menu.png
 `-- scripts/
+    |-- hd-setup.sh
     `-- setup.sh
 ```
 
