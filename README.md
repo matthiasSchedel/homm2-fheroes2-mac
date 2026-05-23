@@ -35,6 +35,29 @@ Or run:
 ./scripts/setup.sh
 ```
 
+## Fullscreen / native resolution
+
+fheroes2 can use a modern display mode instead of the default small window:
+
+```sh
+./scripts/configure-fullscreen.sh
+```
+
+The script writes `video mode = <width> <height>` to:
+
+```text
+~/Library/Application Support/fheroes2/fheroes2.cfg
+```
+
+It detects the first macOS display resolution when possible and falls back to
+`1920x1080`. Override with:
+
+```sh
+FULLSCREEN_WIDTH=2560 FULLSCREEN_HEIGHT=1600 ./scripts/configure-fullscreen.sh
+```
+
+You can also set this from fheroes2 itself with `Settings -> Video`.
+
 ## Prerequisites
 
 1. Apple Silicon Mac.
